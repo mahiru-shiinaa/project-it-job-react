@@ -4,11 +4,11 @@ import axios from "axios";
 // link dev: http://localhost:5000/api/v1
 
 // ✅ Sử dụng environment variable
-const API_BASE_URL = process.env.REACT_APP_API_BASE_URL || "http://localhost:5000/api/v1";
+//const API_BASE_URL = process.env.REACT_APP_API_BASE_URL || "http://localhost:5000/api/v1";
 
 
 const axiosClient = axios.create({
-  baseURL: API_BASE_URL, // 👈 thay đổi tùy môi trường
+  baseURL: "https://server-it-job.onrender.com/api/v1/", // 👈 thay đổi tùy môi trường
   withCredentials: true,           // 👈 để gửi/nhận cookie HttpOnly
   headers: {
     "Content-Type": "application/json",
