@@ -4,26 +4,30 @@ import { getListCVToCompany } from "../../services/cvServices";
 import { getJobByCompany } from "../../services/jobServices";
 import { Button, message, Table, Tag } from "antd";
 import DeleteCV from "./DeleteCV";
+import ReplyCV from "./ReplyCV";
 import { EyeOutlined } from "@ant-design/icons";
 import { Link } from "react-router-dom";
 import getColumnSearchProps from "../../helpers/getColumnSearchProps";
+
 function CVList(props) {
   const { className = "" } = props;
   const [data, setData] = useState([]);
   const [messageApi, contextHolder] = message.useMessage();
-  const [searchText, setSearchText] = useState(""); // Chuỗi tìm kiếm
-  const [searchedColumn, setSearchedColumn] = useState(""); // Cột đang tìm kiếm
-  const searchInput = useRef(null); // Tham chiếu đến ô input tìm kiếm
+  const [searchText, setSearchText] = useState("");
+  const [searchedColumn, setSearchedColumn] = useState("");
+  const searchInput = useRef(null);
   const [pagination, setPagination] = useState({
     current: 1,
     pageSize: 5,
-    showSizeChanger: true, // Cho phép người dùng chọn số dòng / trang
-    pageSizeOptions: ["5", "10", "20", "50"], // Các lựa chọn số dòng / trang
-    showQuickJumper: true, // Cho phép nhảy trang
+    showSizeChanger: true,
+    pageSizeOptions: ["5", "10", "20", "50"],
+    showQuickJumper: true,
   });
+
   const handleTableChange = (pagination) => {
     setPagination(pagination);
   };
+
   const fetchApi = async () => {
     try {
       const result = await getListCVToCompany();
@@ -42,21 +46,42 @@ function CVList(props) {
     } catch (err) {
       messageApi.open({
         type: "error",
-        content: err.response?.data?.message || "Không thể lấy thông tin",
+        content: err.response?.data?.message || "Không thể lấy thông tin",
       });
     }
   };
+
   useEffect(() => {
     fetchApi();
   }, []);
+
   const handleReload = () => {
     fetchApi();
   };
+
+  // Render status với màu sắc mới
+  const renderStatus = (status) => {
+    const statusConfig = {
+      unread: { color: "orange", text: "Chưa đọc" },
+      read: { color: "blue", text: "Đã đọc" },
+      replied: { color: "green", text: "Đã phản hồi" },
+    };
+
+    const config = statusConfig[status] || { color: "default", text: status };
+
+    return (
+      <Tag color={config.color} key={status}>
+        {config.text}
+      </Tag>
+    );
+  };
+
   const columns = [
     {
       title: "STT",
       dataIndex: "",
       key: "stt",
+      width: 60,
       render: (_, __, index) =>
         (pagination.current - 1) * pagination.pageSize + index + 1,
     },
@@ -100,38 +125,27 @@ function CVList(props) {
       title: "Ngày gửi",
       dataIndex: "createdAt",
       key: "createdAt",
-      sorter: (a, b) => a.createdAt - b.createdAt
+      sorter: (a, b) => new Date(a.createdAt) - new Date(b.createdAt),
     },
     {
       title: "Trạng thái",
-      dataIndex: "statusRead",
-      key: "statusRead",
-      sorter: (a, b) => a.statusRead - b.statusRead,
-      onFilter: (value, record) => record.statusRead === (value === "true"),
+      dataIndex: "status",
+      key: "status",
+      align: "center",
       filters: [
-        { text: "Đã đọc", value: "true" },
-        { text: "Chưa đọc", value: "false" },
+        { text: "Chưa đọc", value: "unread" },
+        { text: "Đã đọc", value: "read" },
+        { text: "Đã phản hồi", value: "replied" },
       ],
-      render: (statusRead) => {
-        return (
-          <>
-            {statusRead ? (
-              <Tag color="green" key={statusRead}>
-                Đã đọc
-              </Tag>
-            ) : (
-              <Tag color="red" key={statusRead}>
-                Chưa đọc
-              </Tag>
-            )}
-          </>
-        );
-      },
+      onFilter: (value, record) => record.status === value,
+      render: renderStatus,
     },
     {
       title: "Hành động",
       dataIndex: "",
       key: "action",
+      width: 200,
+      align: "center",
       render: (_, record) => (
         <>
           <Link to={`/detail-cv/${record._id}`}>
@@ -142,11 +156,13 @@ function CVList(props) {
               variant="outlined"
             />
           </Link>
+          <ReplyCV record={record} handleReload={handleReload} />
           <DeleteCV record={record} handleReload={handleReload} />
         </>
       ),
     },
   ];
+
   return (
     <>
       {contextHolder}

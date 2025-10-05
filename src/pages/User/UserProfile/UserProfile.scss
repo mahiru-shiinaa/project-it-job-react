@@ -1,0 +1,179 @@
+.box-shadow {
+  box-shadow: 0 6px 16px 0 rgba(0, 0, 0, 0.08),
+    0 3px 6px -4px rgba(0, 0, 0, 0.12), 0 9px 28px 8px rgba(0, 0, 0, 0.05);
+  background-color: white;
+  border-radius: 12px;
+  overflow: hidden;
+  min-width: 270px;
+}
+
+.banner {
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+  position: relative;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.profile {
+  padding: 20px;
+  padding-left: 60px;
+  padding-right: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+  }
+  
+  &__name {
+    font-weight: 700;
+    font-size: 25px;
+    color: #1890ff;
+  }
+  
+  &__email {
+    font-weight: 500;
+    font-size: 16px;
+    color: #757575;
+    font-style: italic;
+  }
+
+  &__phone {
+    font-weight: 500;
+    font-size: 14px;
+    color: #999;
+  }
+  
+  &__info {
+    position: relative;
+    margin-top: -70px;
+  }
+  
+  &__avatar {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    margin: -80px 20px 0 10px;
+
+    img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      box-shadow: 0 6px 16px 0 rgba(0, 0, 0, 0.08),
+        0 3px 6px -4px rgba(0, 0, 0, 0.12), 0 9px 28px 8px rgba(0, 0, 0, 0.05);
+      object-fit: cover;
+      border: 5px solid white;
+    }
+
+    &--edit {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      width: 40px;
+      height: 40px;
+      background: #1890ff;
+      border-radius: 50%;
+      border: 3px solid white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 2;
+      transition: all 0.3s ease;
+      
+      &:hover {
+        background: #40a9ff;
+        transform: scale(1.1);
+      }
+      
+      svg {
+        color: white;
+        font-size: 18px;
+      }
+    }
+  }
+}
+
+.form-edit-profile {
+  padding: 20px;
+}
+
+.gradient-button {
+  background: linear-gradient(
+    120deg,
+    #c2b6f1,
+    #d8c7ff,
+    #e8d7ff,
+    #ffe2f2,
+    #d1ecf5
+  );
+  color: black;
+  font-weight: 700;
+  border: none;
+  padding-left: 20px;
+  padding-right: 20px;
+  transition: 0.3s ease;
+}
+
+.gradient-button:hover {
+  color: white !important;
+  background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%) !important;
+}
+
+.custom-label-form .ant-form-item-label > label {
+  font-weight: 700;
+}
+
+// Tăng độ rõ của input khi form bị disabled
+.ant-input[disabled],
+.ant-input-disabled,
+.ant-select-disabled .ant-select-selector,
+textarea[disabled] {
+  color: #424242 !important;
+  font-weight: 500;
+  opacity: 1 !important;
+  cursor: default;
+}
+
+.ml-10 {
+  margin-left: 10px;
+}
+
+// Responsive
+@media (max-width: 768px) {
+  .profile {
+    padding: 20px;
+    flex-direction: column;
+    
+    &__header {
+      flex-direction: column;
+      text-align: center;
+    }
+    
+    &__avatar {
+      margin: -80px auto 0;
+    }
+    
+    &__info {
+      margin-top: 20px;
+      text-align: center;
+    }
+    
+    &__edit {
+      margin-top: 20px;
+    }
+  }
+  
+  .banner {
+    height: 150px;
+  }
+}

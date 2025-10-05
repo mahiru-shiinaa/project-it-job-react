@@ -5,19 +5,21 @@ import { login } from "../../services/authServices";
 import { useDispatch } from "react-redux";
 import { fetchUser } from "../../redux/actions/auth.action";
 import { useTitle } from "../../hooks/useTitle";
+import AuthRoleSwitcher from "../../components/AuthRoleSwitcher";
 
 function Login() {
   useTitle("Đăng nhập / IT Job");
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const [messageApi, contextHolder] = message.useMessage();
+
   const onFinish = async (values) => {
     try {
       const { email, password } = values;
       await login({email, password});
       messageApi.open({
         type: "success",
-        content: "Đăng nhập thành công",
+        content: "Đăng nhập thành công",
       });
       dispatch(fetchUser());
       setTimeout(() => {
@@ -26,18 +28,16 @@ function Login() {
     } catch (err) {
       messageApi.open({
         type: "error",
-        content: err.response?.data?.message || "Không thể lấy thông tin",
+        content: err.response?.data?.message || "Không thể đăng nhập",
       });
     }
   };
+
   return (
     <>
-      
-      
-        {contextHolder}
-        
-        <LoginForm onFinish={onFinish} />
-      
+      {contextHolder}
+      <AuthRoleSwitcher type="login" role="company" />
+      <LoginForm onFinish={onFinish} userType="company" />
     </>
   );
 }

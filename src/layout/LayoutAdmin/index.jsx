@@ -23,7 +23,7 @@ function LayoutAdmin() {
               "header__logoAdmin " + (collapsed && "header__logoAdmin--collapsed")
             }
           >
-            {collapsed ? "IT" : "IT Admin"}
+            {collapsed ? "CMP" : "CMP Manage"}
           </div>
           <div className="header__nav">
             <div className="header__nav--left">
@@ -54,7 +54,7 @@ function LayoutAdmin() {
           </div>
         </header>
         <Layout>
-          <Sider className="sider" collapsed={collapsed} theme="light">
+          <Sider className="sider-cmp" collapsed={collapsed} theme="light">
             <MenuSider  />
           </Sider>
           <Content className="content">

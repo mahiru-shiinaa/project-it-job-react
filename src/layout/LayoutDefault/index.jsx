@@ -5,8 +5,10 @@ import "./LayoutDefault.scss";
 import { LogoutOutlined, UserSwitchOutlined } from "@ant-design/icons";
 import { useSelector } from "react-redux";
 function LayoutDefault() {
-
   const isAuthenticated = useSelector((state) => state.auth.isAuthenticated);
+  const user = useSelector((state) => state.auth.user);
+  // Kiểm tra xem user là company hay user dựa vào field có trong object
+  const isCompany = user?.companyName !== undefined;
   return (
     <>
       <header>
@@ -17,33 +19,41 @@ function LayoutDefault() {
           <nav>
             {isAuthenticated ? (
               <>
-                <Link to="/admin">
-                  <Button
-                    size="large"
-                    icon={<UserSwitchOutlined />}
-                    className="button"
-                  >
-                    Quản lý
-                  </Button>
-                </Link>
+                
+                  <Link to={isCompany ? "/admin" : "/user"}>
+                    <Button
+                      size="large"
+                      icon={<UserSwitchOutlined />}
+                      className="button"
+                    >
+                      Quản lý
+                    </Button>
+                  </Link>
+                
                 <Link to="/auth/logout">
                   <Button
                     size="large"
                     className="button"
                     icon={<LogoutOutlined />}
                   >
-                    Đăng Xuất
+                    Đăng xuất
                   </Button>
                 </Link>
               </>
             ) : (
               <>
-                <Link to="/auth/login">
+                <Link to="/company/auth/register">
+                  <Button type="link" size="large" className="button">
+                    Muốn đăng tin?, Đăng ký làm nhà tuyển dụng ngay!
+                  </Button>
+                </Link>
+
+                <Link to="/user/auth/login">
                   <Button size="large" className="button">
                     Đăng nhập
                   </Button>
                 </Link>
-                <Link to="/auth/register">
+                <Link to="/user/auth/register">
                   <Button size="large" className="button" type="primary">
                     Đăng ký
                   </Button>

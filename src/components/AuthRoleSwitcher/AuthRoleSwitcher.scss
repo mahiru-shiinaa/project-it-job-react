@@ -1,0 +1,28 @@
+.auth-switcher {
+  margin-bottom: 30px; // cách phía dưới 30px so với form chính
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &__item {
+    font-size: 22px;
+    font-weight: 500;
+    cursor: pointer;
+    color: #000;
+    transition: color 0.3s;
+
+    &:hover {
+      color: #1677ff; // màu hover xanh ant design
+    }
+
+    &--active {
+      color: #1677ff;
+      font-weight: 600;
+    }
+  }
+
+  &__divider {
+    margin: 0 12px;
+    color: #aaa;
+  }
+}

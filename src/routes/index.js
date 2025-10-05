@@ -21,6 +21,20 @@ import Forgot from "../pages/Forgot";
 import ForgotOtp from "../pages/Forgot/ForgotOtp";
 import ResetPassword from "../pages/Forgot/ResetPassword";
 import Job from "../pages/Job";
+import LoginUser from "../pages/User/Login";
+import RegisterUser from "../pages/User/Register";
+import ForgotUser from "../pages/User/Forgot";
+import ForgotOtpUser from "../pages/User/Forgot/ForgotOtp";
+import ResetPasswordUser from "../pages/User/Forgot/ResetPassword";
+import CheckEmaiOtpUser from "../pages/User/Register/CheckEmailOtp";
+import LayoutUser from "../layout/LayoutUser";
+import UserProfile from "../pages/User/UserProfile";
+import MyCVManage from "../pages/User/MyCVManage";
+import SentCVManage from "../pages/User/SentCVManage";
+import Unauthorized from "../pages/common/Unauthorized";
+import NotFound from "../pages/common/NotFound";
+import MyCVDetail from "../pages/User/MyCVManage/MyCVDetail";
+import SentCVDetail from "../pages/User/SentCVManage/SentCVDetail";
 
 export const routes = [
   /* Public */
@@ -33,32 +47,56 @@ export const routes = [
         element: <Home />,
       },
       {
-        path: "/auth/login",
+        path: "/company/auth/login",
         element: <Login />,
+      },
+      {
+        path: "/user/auth/login",
+        element: <LoginUser />,
       },
       {
         path: "/auth/logout",
         element: <Logout />,
       },
       {
-        path: "/auth/register",
+        path: "/company/auth/register",
         element: <Register />,
       },
       {
-        path: "/companys/password/forgot",
+        path: "/user/auth/register",
+        element: <RegisterUser />,
+      },
+      {
+        path: "/company/password/forgot",
         element: <Forgot />,
       },
       {
-        path: "/companys/password/otp",
+        path: "/user/password/forgot",
+        element: <ForgotUser />,
+      },
+      {
+        path: "/company/password/otp",
         element: <ForgotOtp />,
       },
       {
-        path: "/companys/password/reset",
+        path: "/user/password/otp",
+        element: <ForgotOtpUser />,
+      },
+      {
+        path: "/company/password/reset",
         element: <ResetPassword />,
       },
       {
-        path: "/auth/check-email-otp",
+        path: "/user/password/reset",
+        element: <ResetPasswordUser />,
+      },
+      {
+        path: "/company/auth/check-email-otp",
         element: <CheckEmailOtp />,
+      },
+      {
+        path: "/user/auth/check-email-otp",
+        element: <CheckEmaiOtpUser />,
       },
       {
         path: "search",
@@ -78,7 +116,7 @@ export const routes = [
       },
       {
         path: "/companys/info/:id",
-        element: <CompanyDetail />
+        element: <CompanyDetail />,
       },
       {
         path: "*",
@@ -88,9 +126,14 @@ export const routes = [
   },
   /* End Public */
 
-  /* Private */
+  /* Private Company */
   {
-    element: <PrivateRoutes />,
+    element: (
+      <PrivateRoutes
+        allowedRoles={["company"]}
+        redirectPath="company/auth/login"
+      />
+    ),
     children: [
       {
         element: <LayoutAdmin />,
@@ -126,5 +169,58 @@ export const routes = [
         ],
       },
     ],
+  },
+
+  /* Private User */
+  {
+    element: (
+      <PrivateRoutes allowedRoles={["user"]} redirectPath="user/auth/login" />
+    ),
+    children: [
+      {
+        path: "/user",
+        element: <LayoutUser />,
+        children: [
+          {
+            index: true,
+            element: <UserProfile />,
+          },
+          {
+            path: "my-cvs",
+            element: <MyCVManage />,
+          },
+          {
+            path: "my-cvs/:id",
+            element: <MyCVDetail />,
+          },
+          {
+            path: "my-cvs/detail/:id",
+            element: <MyCVDetail />,
+          },
+          {
+            path: "sent-cvs",
+            element: <SentCVManage />,
+          },
+          {
+            path: "sent-cvs/detail/:id",
+            element: <SentCVDetail />,
+          },
+        ],
+      },
+    ],
+  },
+  // 👈 Error pages - không cần layout
+  {
+    path: "/unauthorized",
+    element: <Unauthorized />, // 403 Forbidden
+  },
+  {
+    path: "/404",
+    element: <NotFound />, // 404 Not Found
+  },
+  // 👈 Catch-all route - phải đặt cuối cùng
+  {
+    path: "*",
+    element: <NotFound />, // Bất kỳ route nào không match sẽ hiển thị 404
   },
 ];

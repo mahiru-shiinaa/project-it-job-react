@@ -5,6 +5,7 @@ import { cancelRegister, register } from "../../services/authServices";
 import { useState } from "react";
 import { deleteCookie, getCookie, setCookieCheck } from "../../helpers/cookie";
 import { useTitle } from "../../hooks/useTitle";
+import AuthRoleSwitcher from "../../components/AuthRoleSwitcher";
 
 function Register() {
   useTitle("Đăng ký / IT Job");
@@ -12,6 +13,7 @@ function Register() {
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
   const [spinning, setSpinning] = useState(false);
+
   const onFinish = async (values) => {
     try {
       await register(values);
@@ -21,7 +23,7 @@ function Register() {
         setOpen(true);
         messageApi.open({
           type: "success",
-          content: "Đăng ký thành công, vui lòng xác nhận email để tiếp tục",
+          content: "Đăng ký thành công, vui lòng xác nhận email để tiếp tục",
         });
       }, 3000);
 
@@ -29,10 +31,11 @@ function Register() {
     } catch (err) {
       messageApi.open({
         type: "error",
-        content: err.response?.data?.message || "Không thể lấy thông tin",
+        content: err.response?.data?.message || "Không thể đăng ký",
       });
     }
   };
+
   const handleCancelRegister = async () => {
     setOpen(false);
     try {
@@ -41,21 +44,23 @@ function Register() {
       if (res) {
         messageApi.open({
           type: "success",
-          content: res.message || "Không thể lấy thông tin",
+          content: res.message || "Hủy đăng ký thành công",
         });
         deleteCookie("email");
-        navigate("/auth/register");
+        navigate("/company/auth/register");
       }
     } catch (err) {
       messageApi.open({
         type: "error",
-        content: err.response?.data?.message || "Không thể lấy thông tin",
+        content: err.response?.data?.message || "Không thể hủy đăng ký",
       });
     }
   };
+
   return (
     <>
       {contextHolder}
+      <AuthRoleSwitcher type="register" role="company" />
       <Spin
         spinning={spinning}
         tip={
@@ -65,9 +70,7 @@ function Register() {
         }
         size="large"
       >
-        
-          <RegisterForm onFinish={onFinish} />
-        
+        <RegisterForm onFinish={onFinish} userType="company" />
       </Spin>
 
       <Modal
@@ -99,7 +102,7 @@ function Register() {
             </Button>,
             <Button
               type="primary"
-              onClick={() => navigate("/auth/check-email-otp")}
+              onClick={() => navigate("/company/auth/check-email-otp")}
               key="console"
             >
               Xác nhận email
@@ -112,8 +115,3 @@ function Register() {
 }
 
 export default Register;
-
-// messageApi.open({
-//   type: "success",
-//   content: "Đã Đăng Ký Thành Công",
-// });

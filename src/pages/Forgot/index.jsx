@@ -5,36 +5,36 @@ import { forgotPassword } from "../../services/authServices";
 import { setCookieCheck } from "../../helpers/cookie";
 import { useTitle } from "../../hooks/useTitle";
 
-
 function Forgot() {
-    useTitle("Forgot Password / IT Job");
-    const navigate = useNavigate();
-    const [messageApi, contextHolder] = message.useMessage();
-    const onFinish = async (values) => {
-        try {
-            const res = await forgotPassword(values);
-            messageApi.open({
-                type: "success",
-                content: res.message || "Không thể lấy thông tin",
-            })
-            setCookieCheck("email", values.email, 300);
-            setTimeout(() => {
-                navigate("/companys/password/otp")
-            },2000);
-        } catch (err) {
-            messageApi.open({
-                type: "error",
-                content: err.response?.data?.message || "Không thể lấy thông tin",
-            });
-            
-        }
+  useTitle("Forgot Password / IT Job");
+  const navigate = useNavigate();
+  const [messageApi, contextHolder] = message.useMessage();
+
+  const onFinish = async (values) => {
+    try {
+      const res = await forgotPassword(values);
+      messageApi.open({
+        type: "success",
+        content: res.message || "OTP đã được gửi",
+      });
+      setCookieCheck("email", values.email, 300);
+      setTimeout(() => {
+        navigate("/company/password/otp");
+      }, 2000);
+    } catch (err) {
+      messageApi.open({
+        type: "error",
+        content: err.response?.data?.message || "Không thể gửi OTP",
+      });
     }
-    return (
-        <>
-            {contextHolder}
-            <ForgotForm onFinish={onFinish} />
-        </>
-    );
+  };
+
+  return (
+    <>
+      {contextHolder}
+      <ForgotForm onFinish={onFinish} userType="company" />
+    </>
+  );
 }
 
 export default Forgot;

@@ -19,23 +19,31 @@ function InfoCompany() {
   const [resetPasswForm] = Form.useForm();
   const [messageApi, contextHolder] = message.useMessage();
   const company = useSelector((state) => state.auth.user);
+  const userType = useSelector((state) => state.auth.userType);
   const dispatch = useDispatch();
   const [open, setOpen] = useState(false);
 
   const fetchApi = async () => {
+    // Chỉ cho phép company truy cập
+    if (userType !== 'company') {
+      messageApi.error("Bạn không có quyền truy cập trang này");
+      return;
+    }
     setInfo(company);
     form.setFieldsValue(company);
   };
+
   useEffect(() => {
     fetchApi();
-  }, [company]);
+  }, [company, userType]);
+
   const handleFinsh = async (values) => {
     try {
       const result = await editCompany(values);
       if (result) {
         messageApi.open({
           type: "success",
-          content: "Cập nhật thông tin thành công",
+          content: "Cập nhật thông tin thành công",
         });
         dispatch(fetchUser());
         setIsEdit(false);
@@ -44,16 +52,19 @@ function InfoCompany() {
     } catch (err) {
       messageApi.open({
         type: "error",
-        content: err.response?.data?.message || "Không thể lấy thông tin",
+        content: err.response?.data?.message || "Không thể cập nhật",
       });
     }
   };
+
   const handleEdit = () => {
     setIsEdit(true);
   };
+
   const handleCancel = () => {
     setIsEdit(false);
   };
+
   const handleFinishChangePassword = async (values) => {
     try {
       await changePassword({
@@ -62,7 +73,7 @@ function InfoCompany() {
       });
       messageApi.open({
         type: "success",
-        content: "Đổi mật khẩu thành công",
+        content: "Đổi mật khẩu thành công",
       });
 
       resetPasswForm.resetFields();
@@ -71,17 +82,18 @@ function InfoCompany() {
       setOpen(true);
       messageApi.open({
         type: "error",
-        content: err.response?.data?.message || "Không thể lấy thông tin",
+        content: err.response?.data?.message || "Không thể đổi mật khẩu",
       });
     }
   };
+
   return (
     <>
       {contextHolder}
       {info && (
         <>
           <Card
-            title="Thông tin công ty"
+            title="Thông tin công ty"
             extra={
               isEdit ? (
                 <>
@@ -99,12 +111,12 @@ function InfoCompany() {
                     variant="outlined"
                     onClick={handleCancel}
                   >
-                    Hủy
+                    Hủy
                   </Button>
                 </>
               ) : (
                 <>
-                  <Button onClick={handleEdit}>Chỉnh Sửa</Button>
+                  <Button onClick={handleEdit}>Chỉnh Sửa</Button>
                 </>
               )
             }
@@ -119,9 +131,9 @@ function InfoCompany() {
                 <Col span={24}>
                   <Form.Item
                     name="companyName"
-                    label="Tên công ty"
+                    label="Tên công ty"
                     rules={[
-                      { required: true, message: "Vui lòng nhập tên công ty" },
+                      { required: true, message: "Vui lòng nhập tên công ty" },
                     ]}
                   >
                     <Input />
@@ -131,7 +143,7 @@ function InfoCompany() {
                   <Form.Item
                     name="email"
                     label={"Email (dùng cho đăng nhập)"}
-                    rules={[{ required: true, message: "Vui lòng nhập email" }]}
+                    rules={[{ required: true, message: "Vui lòng nhập email" }]}
                   >
                     <Input disabled />
                   </Form.Item>
@@ -139,11 +151,11 @@ function InfoCompany() {
                 <Col span={8}>
                   <Form.Item
                     name="phone"
-                    label={"Số điện thoại"}
+                    label={"Số điện thoại"}
                     rules={[
                       {
                         required: true,
-                        message: "Vui lòng nhập số điện thoại",
+                        message: "Vui lòng nhập số điện thoại",
                       },
                     ]}
                   >
@@ -153,9 +165,9 @@ function InfoCompany() {
                 <Col span={8}>
                   <Form.Item
                     name="address"
-                    label={"Địa chỉ"}
+                    label={"Địa chỉ"}
                     rules={[
-                      { required: true, message: "Vui lòng nhập địa chỉ" },
+                      { required: true, message: "Vui lòng nhập địa chỉ" },
                     ]}
                   >
                     <Input />
@@ -179,11 +191,11 @@ function InfoCompany() {
                 <Col span={24}>
                   <Form.Item
                     name="description"
-                    label={"Mô tả công ty"}
+                    label={"Mô tả công ty"}
                     rules={[
                       {
                         required: true,
-                        message: "Vui lòng nhập mô tả công ty",
+                        message: "Vui lòng nhập mô tả công ty",
                       },
                     ]}
                   >
@@ -199,7 +211,7 @@ function InfoCompany() {
                   <Col span={24}>
                     <Form.Item label={null}>
                       <Button type="primary" htmlType="submit">
-                        Cập nhập
+                        Cập nhật
                       </Button>
                       <Button className="ml-10" onClick={handleCancel}>
                         Hủy

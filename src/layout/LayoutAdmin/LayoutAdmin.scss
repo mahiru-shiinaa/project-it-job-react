@@ -4,7 +4,7 @@
   background-color: white;
   padding: 0;
   &__logoAdmin {
-    width: 200px;
+    width: 220px;
     padding: 15px 0;
     display: flex;
     font-size: 30px;
@@ -35,10 +35,18 @@
     }
   }
 }
-.sider {
+.sider-cmp {
   min-height: 100vh;
   border: none;
   border-right: 1px solid #dddddd6a;
+}
+
+.sider-cmp.ant-layout-sider {
+  min-width: 220px !important;
+}
+
+.sider-cmp.ant-layout-sider.ant-layout-sider-collapsed {
+  min-width: 80px !important;
 }
 
 
